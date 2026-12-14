@@ -19,7 +19,8 @@ function open(protocol='file:',blocked=false){
     getItem:k=>{if(blocked)throw Error('Storage disabled');return memory.get(k);},
     setItem:(k,v)=>{if(blocked)throw Error('Storage disabled');assert.equal(k,key);memory.set(k,v);}
   };
-  const context=vm.createContext({localStorage,location:{protocol},document,window:{scrollTo(){},confirm:()=>false},Blob,structuredClone,clearTimeout,
+  const location=new URL(protocol==='http:'?'http://127.0.0.1:52327/level-3':protocol==='https:'?'https://jony-007.github.io/manufacturing-erp-lab/':'file:///lab/Airframe-Level-3.html');
+  const context=vm.createContext({localStorage,location,document,window:{scrollTo(){},confirm:()=>false},Blob,structuredClone,clearTimeout,
     URL:{createObjectURL:b=>{download=b;return 'blob:download';}},setTimeout(){}});
   vm.runInContext(html.match(/<script>([\s\S]+?)<\/script>/)[1],context,{timeout:2000});
   const fire=(type,target)=>listeners[type].forEach(f=>f({target}));
@@ -31,6 +32,11 @@ function open(protocol='file:',blocked=false){
   assert.doesNotMatch(html,/fetch\(|{{\w+}}|<script[^>]*\ssrc=|<link[^>]*href="https?:|@import\s/);
   let a=open();
   assert.match(a.view(),/Airframe-Level-2.html/);
+  const hosted=open('https:').view();
+  for(const filename of ['Airframe-ERP.html','Airframe-Level-2.html','Airframe-Level-3.html']){
+    assert.ok(hosted.includes('value="./'+filename+'"'));
+  }
+  assert.doesNotMatch(hosted,/value="\/level-2"/);
   assert.match(a.view(),/Production schedule/);
   a.plan('compare');assert.match(a.dialog(),/Line 02 only/);
   a.plan('replay');a.plan('choice');a.plan('submit');

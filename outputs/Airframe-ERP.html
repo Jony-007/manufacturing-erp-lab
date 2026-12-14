@@ -925,8 +925,10 @@ function part(iconName) {
 'use strict';
 function labHeader(level, tabs, current, right=''){
   const levels=['Guided support','Investigation','Implementation'];
-  const local=typeof location==='undefined'||location.protocol==='file:';
-  const urls=local ? ['./Airframe-ERP.html','./Airframe-Level-2.html','./Airframe-Level-3.html'] : ['/','/level-2','/level-3'];
+  // Only the local Node preview provides extensionless routes. Keep static links
+  // relative so both file downloads and project sites work in a subdirectory.
+  const preview=typeof location!=='undefined' && location.hostname==='127.0.0.1' && location.port==='52327';
+  const urls=preview ? ['/','/level-2','/level-3'] : ['./Airframe-ERP.html','./Airframe-Level-2.html','./Airframe-Level-3.html'];
   return `<div class="labbar">
     <div class="labline">
       <div class="wordmark">${brand()}<span>Airframe</span></div>
