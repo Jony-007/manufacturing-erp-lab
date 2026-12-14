@@ -2,9 +2,15 @@
 
 An offline HVAC manufacturing simulation for practicing inventory reconciliation, support ticket resolution and finite capacity scheduling. All orders, people and inventory records are fictional. The lab runs locally using JavaScript, SQLite through sql.js, and Inter.
 
-## Run the demo
+## [Open the interactive demo](https://jony-007.github.io/manufacturing-erp-lab/)
 
-Choose **Code → Download ZIP**, extract the repository and open **`outputs/Airframe-Level-3.html`** in a modern browser. Keep the three HTML files together so the level switcher works. The demo requires no server, account or installation.
+Start with **Compare plans** to see how a rush order affects three production lines. Choose **Replay scenario** to try another decision. No sign-in or installation is required. Changes stay in your browser.
+
+You can also go straight to [guided inventory support](https://jony-007.github.io/manufacturing-erp-lab/Airframe-ERP.html) or [the independent investigation](https://jony-007.github.io/manufacturing-erp-lab/Airframe-Level-2.html).
+
+### Run offline
+
+Choose **Code → Download ZIP**, extract the repository and open **`outputs/Airframe-Level-3.html`** in a modern browser. Keep the three HTML files together so the level switcher works.
 
 | Level | Start file in `outputs/` | Task |
 | --- | --- | --- |
