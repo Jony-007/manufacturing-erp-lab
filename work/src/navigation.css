@@ -56,3 +56,6 @@
   .taskline{gap:7px}
   .taskline button{font-size:12px}
 }
+
+.next-level{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 0;color:#2158ca;font-size:13px;text-decoration:none;font-weight:590}
+.next-level:hover,.next-level:focus-visible{text-decoration:underline}

@@ -1,17 +1,22 @@
 'use strict';
-function labHeader(level, tabs, current, right=''){
-  const levels=['Guided support','Investigation','Implementation'];
-  // Only the local Node preview provides extensionless routes. Keep static links
-  // relative so both file downloads and project sites work in a subdirectory.
+function labUrl(entry){
   const preview=typeof location!=='undefined' && location.hostname==='127.0.0.1' && location.port==='52327';
-  const urls=preview ? ['/','/level-2','/level-3'] : ['./Airframe-ERP.html','./Airframe-Level-2.html','./Airframe-Level-3.html'];
+  return preview?entry.route:'./'+entry.file;
+}
+function nextLevel(id){
+  const next=labLevels[labCase(id).level];
+  if(!next)return '';
+  return `<a class="next-level" href="${labUrl(next)}">Continue to Level ${next.level} · ${next.name} ${icon('arrow',16)}</a>`;
+}
+function labHeader(id, tabs, current, right=''){
+  const {level,name}=labCase(id);
   return `<div class="labbar">
     <div class="labline">
       <div class="wordmark">${brand()}<span>Airframe</span></div>
       <div class="labpicker">
-        <span>Level ${level}<span class="long-level"> · ${levels[level-1]}</span></span>${icon('down',16)}
+        <span>Level ${level}<span class="long-level"> · ${name}</span></span>${icon('down',16)}
         <select aria-label="Switch level" id="choose-level">
-          ${levels.map((name,i)=>`<option value="${urls[i]}" ${level===i+1?'selected':''}>Level ${i+1} · ${name}</option>`).join('')}
+          ${labLevels.map(item=>`<option value="${labUrl(item)}" ${level===item.level?'selected':''}>Level ${item.level} · ${item.name}</option>`).join('')}
         </select>
       </div>
       <div class="labtools">${right}</div>

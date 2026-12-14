@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const html = fs.readFileSync(path.resolve(__dirname,'../../outputs/Airframe-ERP.html'),'utf8');
+const html = fs.readFileSync(path.resolve(__dirname,'../../outputs/Airframe-Level-2.html'),'utf8');
 
 async function start(store) {
   const listeners={}, downloads={}, blobs=new Map();
@@ -43,6 +43,7 @@ async function start(store) {
   await vm.runInContext('initSqlJs()',context);
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(elements.root.innerHTML,/WO-1042/);
+  assert.match(elements.root.innerHTML,/selected>Level 2 · Guided support/);
   const click=(act,sku)=>listeners.click({target:{closest(){return {dataset:{act,sku}};}}});
   const post=(kind,sku,n)=>{
     elements.posting.dataset={kind,sku};
@@ -76,6 +77,7 @@ test('standalone run exports a completed case and a restorable database, then re
   elements.note.value=elements.root.innerHTML.match(/<textarea[^>]*>([\s\S]*?)<\/textarea>/)[1];
   click('resolve');
   assert.match(elements.root.innerHTML,/Resolved by Alex Morgan/);
+  assert.match(elements.root.innerHTML,/href="\.\/Airframe-Level-3.html">Continue to Level 3 · Investigation/);
   for(const type of ['report','database']) {click('export');click(type);}
   const text=await downloads['WO-1042-SUP-108.txt'].text();
   for(const expected of ['GR-0007','TR-0006','Ready for production','SUP-108','Resolved',

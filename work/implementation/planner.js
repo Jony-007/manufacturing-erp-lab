@@ -148,7 +148,8 @@ function home(){
       const r=rows.find(j=>j.line===l);
       return `<div class="first-row"><b>${M.name(l)}</b>${r?`<div>${link('job:'+r.id,r.id)} · ${esc(M.title(r))}<small>${r.qty-r.done} units left · Finish ${M.short(r.to)}</small></div>${badge(r.running?'Running':r.priority==='Rush'?'Rush':'Queued',r.running?'green':r.priority==='Rush'?'amber':'blue')}`:'<span>Available</span>'}</div>`;
     }).join('')}</section>
-    <small class="footnote">Winnipeg · Planning snapshot at 06:00 on Dec 14, 2026 · ${original?'Temporary replay':local?'Saved on this device':'Session only'}</small>`;
+    <small class="footnote">Winnipeg · Planning snapshot at 06:00 on Dec 14, 2026 · ${original?'Temporary replay':local?'Saved on this device':'Session only'}</small>
+    ${original||plan.pending?'':nextLevel('implementation')}`;
 }
 function orders(){
   const rows=M.schedule(plan),list=[...rows.sort(M.byQueue),...plan.orders.filter(o=>o.done===o.qty)];
@@ -331,7 +332,7 @@ function render(){
   stop();
   if(page==='notebook'){openNotebook();return;}
   const active=page==='sql'?'inventory':page;
-  $('root').innerHTML=labHeader(3,tabs,active,top())+`<main class="planner">
+  $('root').innerHTML=labHeader('implementation',tabs,active,top())+`<main class="planner">
    ${toolbar()}${({schedule:home,orders,inventory,project,sql:sqlPage})[page]()}</main>`;
 }
 function go(to){

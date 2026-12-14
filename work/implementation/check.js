@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.resolve(__dirname,'../../outputs/Airframe-Level-3.html'),'utf8');
+const html=fs.readFileSync(path.resolve(__dirname,'../../outputs/Airframe-ERP.html'),'utf8');
 const memory=new Map();
 const key='airframe.level3.interview.v1';
 let download;
@@ -19,7 +19,7 @@ function open(protocol='file:',blocked=false){
     getItem:k=>{if(blocked)throw Error('Storage disabled');return memory.get(k);},
     setItem:(k,v)=>{if(blocked)throw Error('Storage disabled');assert.equal(k,key);memory.set(k,v);}
   };
-  const location=new URL(protocol==='http:'?'http://127.0.0.1:52327/level-3':protocol==='https:'?'https://jony-007.github.io/manufacturing-erp-lab/':'file:///lab/Airframe-Level-3.html');
+  const location=new URL(protocol==='http:'?'http://127.0.0.1:52327/':protocol==='https:'?'https://jony-007.github.io/manufacturing-erp-lab/':'file:///lab/Airframe-ERP.html');
   const context=vm.createContext({localStorage,location,document,window:{scrollTo(){},confirm:()=>false},Blob,structuredClone,clearTimeout,
     URL:{createObjectURL:b=>{download=b;return 'blob:download';}},setTimeout(){}});
   vm.runInContext(html.match(/<script>([\s\S]+?)<\/script>/)[1],context,{timeout:2000});
@@ -38,6 +38,8 @@ function open(protocol='file:',blocked=false){
   }
   assert.doesNotMatch(hosted,/value="\/level-2"/);
   assert.match(a.view(),/Production schedule/);
+  assert.match(a.view(),/selected>Level 1 · Implementation/);
+  assert.match(a.view(),/href="\.\/Airframe-Level-2.html">Continue to Level 2 · Guided support/);
   a.plan('compare');assert.match(a.dialog(),/Line 02 only/);
   a.plan('replay');a.plan('choice');a.plan('submit');
   assert.match(a.view(),/Manager review required/);
@@ -46,6 +48,7 @@ function open(protocol='file:',blocked=false){
   a.plan('exit');assert.equal(memory.size,0);
   a.click('project');a.plan('notebook');
   assert.match(a.view(),/Ask Dana your first question/);
+  assert.match(a.view(),/selected>Level 1 · Implementation/);
   a.click('save');assert.equal(memory.has(key),false);
   a.type('My first <note>');a=open('http:');a.plan('notebook');
   assert.match(a.view(),/value="\/level-2"/);
@@ -67,5 +70,5 @@ function open(protocol='file:',blocked=false){
   const b=open('http:',true);b.plan('notebook');
   assert.match(b.view(),/Session only/);
   b.type('Temporary');b.click('save');assert.match(b.view(),/Temporary/);
-  console.log('PASS: Level 3 interview, drafts, edits, source links, confirmation, export, offline storage and reload.');
+  console.log('PASS: Level 1 interview, drafts, edits, source links, confirmation, export, offline storage and reload.');
 })().catch(e=>{console.error(e.stack.slice(0,500));process.exitCode=1;});

@@ -206,7 +206,7 @@ function render(){
   stop();
   const active=recordTypes.includes(page)?'records':page;
   const tools=`<span class="lab-state">${icon(saved?'check':'alert',15)}${saved?'Local lab':'Session only'}</span>`;
-  root.innerHTML=`${labHeader(2,tabs,active,tools)}
+  root.innerHTML=`${labHeader('investigation',tabs,active,tools)}
     <main>${!saved?'<div class="callout amber">Browser storage unavailable. Save your case as text before leaving.</div>':''}${page==='tickets'?ticketView():page==='resolution'?resolutionView():page==='sql'?sqlView():dataView()}</main>`;
   if($('grid')) records();
 }

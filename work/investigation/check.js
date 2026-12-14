@@ -3,7 +3,7 @@ const vm=require('node:vm');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const html=fs.readFileSync(path.resolve(__dirname,'../../outputs/Airframe-Level-2.html'),'utf8');
+const html=fs.readFileSync(path.resolve(__dirname,'../../outputs/Airframe-Level-3.html'),'utf8');
 const memory=new Map();
 async function test(phase){
   const data={},listeners={},blobs=new Map();
@@ -45,6 +45,7 @@ async function test(phase){
   assert.match(data.root.innerHTML,/SUP-117/);
   assert.doesNotMatch(html,/WO-1042|Transfer needed|to_transfer|Reconcile inventory/);
   assert.match(data.root.innerHTML,/WO-1057/);
+  assert.match(data.root.innerHTML,/selected>Level 3 · Investigation/);
   if(phase){
     if(phase!==3)assert.match(data.root.innerHTML,/demo notebook/);
     assert.doesNotMatch(data.root.innerHTML,/id="reply"/);

@@ -103,7 +103,7 @@ function exportText(){
 }
 function render(){
   const top=`<button data-plan="project">${icon('back',16)}Project</button>`;
-  $('root').innerHTML=labHeader(3,tabs,page,top)+`<main>
+  $('root').innerHTML=labHeader('implementation',tabs,page,top)+`<main>
     <div class="line"><button data-plan="schedule" class="textlink">${icon('back',15)}Schedule</button><span id="storage" role="status" class="lab-state">${storageState()}</span></div>
     ${saved?'':'<p role="alert">Browser storage is unavailable. Export your notebook from Review before leaving.</p>'}
     ${({interview,requirements,review})[page]()}</main>`;

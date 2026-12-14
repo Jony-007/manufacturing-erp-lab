@@ -133,7 +133,7 @@ Aggregate the remaining bill of materials in SQL and compare all nine balances w
 
 ## Demonstration
 
-Open Airframe-Level-3.html and choose Compare plans. The example opens with the combined plan in effect. Replay creates a temporary starting plan. Select the combined option, submit it, switch to Manager and review the new dates. Approve the proposal and check the 11 targets, the allocated frames and the decision log. Exit replay to return to the saved plan.
+Open Airframe-ERP.html for Level 1 and choose Compare plans. The example opens with the combined plan in effect. Replay creates a temporary starting plan. Select the combined option, submit it, switch to Manager and review the new dates. Approve the proposal and check the 11 targets, the allocated frames and the decision log. Exit replay to return to the saved plan.
 
 ## Handoff
 

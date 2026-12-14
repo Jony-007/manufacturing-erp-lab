@@ -75,7 +75,7 @@ function layout() {
     <button data-act="reset" aria-label="Reset lab" title="Reset lab">${icon('reset')}</button>`;
   const stock=page==='ledger'||page==='inventory';
   const switcher=stock?`<div class="subnav">${['inventory','ledger'].map(id=>`<button data-act="${id}" ${id===page?'aria-current="page"':''}>${pages[id][0]}</button>`).join('')}</div>`:'';
-  return `${labHeader(1,tabs,stock?'inventory':page,tools)}
+  return `${labHeader('support',tabs,stock?'inventory':page,tools)}
   <main id="main">${temporary?callout('Browser storage is unavailable. Export your results before closing this tab.','amber','alert'):''}
     ${switcher}${{order:orderPage,inventory:inventoryPage,ledger:ledgerPage,tickets:ticketPage,sql:sqlPage}[page]()}
   </main>`;
@@ -83,7 +83,7 @@ function layout() {
 function render() {
   cancelJob();
   root.innerHTML=layout();
-  document.title=`${page==='order'?'WO-1042':pages[page][0]} · Airframe ERP`;
+  document.title=labTitle('support',page==='order'?'WO-1042':pages[page][0]);
   if (page==='sql') runSQL();
 }
 function go(id) {
@@ -199,7 +199,7 @@ function ticketPage() {
       ${closed?`<article><div>${icon('ok',17)}</div><div><strong>Resolved by Alex Morgan</strong><small>${when(t.resolved_at)}</small></div></article>`:''}
       </div></section>
       <section class="card pad editor">
-      ${closed?`<h2>Resolution</h2><p class="pre">${escape(t.resolution)}</p>${callout('Production can proceed. The support ticket is resolved.','green','ok')}`:
+      ${closed?`<h2>Resolution</h2><p class="pre">${escape(t.resolution)}</p>${callout('Production can proceed. The support ticket is resolved.','green','ok')}${nextLevel('support')}`:
         `<h2>${verified?'Record resolution':'Support notes'}</h2>
         ${verified?callout('All materials passed verification. Review the suggested reply and save it to the ticket.','green','ok'):
           callout('Verify all four materials on the work order to enable resolution.')}

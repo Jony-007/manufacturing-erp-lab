@@ -5,14 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const host = '127.0.0.1';
 const port = 52327;
-const pages = new Map([
-  ['/', 'Airframe-ERP.html'],
-  ['/Airframe-ERP.html', 'Airframe-ERP.html'],
-  ['/level-2', 'Airframe-Level-2.html'],
-  ['/Airframe-Level-2.html', 'Airframe-Level-2.html'],
-  ['/level-3', 'Airframe-Level-3.html'],
-  ['/Airframe-Level-3.html', 'Airframe-Level-3.html']
-]);
+const {labLevels}=require('./src/levels');
+const pages = new Map(labLevels.flatMap(({route,file})=>[[route,file],['/'+file,file]]));
 const server = http.createServer((request,response)=>{
   const file = pages.get(request.url.split('?')[0]);
   if (request.headers.host !== host + ':' + port || !file ||

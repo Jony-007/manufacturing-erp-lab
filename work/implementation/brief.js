@@ -54,7 +54,7 @@ function caseReport(model){
     ...b.requirements.map(([name,why,how,test],i)=>`### BR-${String(i+1).padStart(2,'0')} · ${name}\n\n${why} ${how}\n\n**Acceptance check**  \n${test}`),
     '## Pilot assumptions and boundaries',b.assumptions.map(s=>'- '+s).join('\n'),
     '## Demonstration',
-    'Open Airframe-Level-3.html and choose Compare plans. The example opens with the combined plan in effect. Replay creates a temporary starting plan. Select the combined option, submit it, switch to Manager and review the new dates. Approve the proposal and check the 11 targets, the allocated frames and the decision log. Exit replay to return to the saved plan.',
+    'Open Airframe-ERP.html for Level 1 and choose Compare plans. The example opens with the combined plan in effect. Replay creates a temporary starting plan. Select the combined option, submit it, switch to Manager and review the new dates. Approve the proposal and check the 11 targets, the allocated frames and the decision log. Exit replay to return to the saved plan.',
     '## Handoff',
     'Before any production rollout, validate the line capability matrix and calendars with supervisors, reconcile starting balances, confirm approval permissions, and have manufacturing and sales sign off on acceptance results. Keep an export of the agreed plan for comparison. This demo does not record a real business sign-off.'
   ].join('\n\n')+'\n';
