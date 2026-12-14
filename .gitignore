@@ -1,0 +1,17 @@
+# Dependencies, local configuration, and editor state
+node_modules/
+.env
+.env.*
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local preview experiments and packaging copies
+work/preview.html
+work/scratch/
+outputs/*.zip
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal

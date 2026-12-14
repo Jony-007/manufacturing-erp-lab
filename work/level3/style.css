@@ -1,0 +1,59 @@
+.labline,.taskline,.labbar+main{max-width:970px}
+.labbar+main{gap:19px;padding-top:32px}
+.host{isolation:isolate;position:relative;background:linear-gradient(120deg,#f1f6ff 20%,#e1edff);border-radius:14px;border:1px solid #cfdff8;overflow:hidden;display:flex;align-items:center;min-height:193px}
+.host:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#467ddb14 1px,transparent 1px),linear-gradient(90deg,#467ddb14 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(100deg,transparent 35%,black);z-index:-2}
+.host-copy{width:61%;padding:24px 0 24px 26px}
+.host-name{display:flex;align-items:center;gap:12px;font-size:13px;color:#536c90}
+.host-name h2{color:#152f57;margin-bottom:2px;letter-spacing:-.4px}
+.initials{display:grid;place-items:center;border-radius:50%;height:45px;width:45px;color:#204ea6;font-size:15px;font-weight:650;background:#d4e5ff;border:1px solid #bdd7ff}
+.host-copy p{font-size:15.5px;line-height:1.58;letter-spacing:-.18px;margin-top:15px;color:#223d63;max-width:440px;text-wrap:pretty}
+.plant{position:absolute;right:1%;width:37%;bottom:2%;z-index:-1}
+.editor label[for=draft]{font:inherit}
+.editor p,.review p{font-size:14px;color:#53647b;margin:8px 0 15px}
+.editor textarea{margin:14px 0 16px;padding:14px;min-height:120px;font-size:14px;line-height:1.6;background:#fbfcff}
+.editor textarea:focus{background:white}
+.editor textarea::placeholder{color:#78869c}
+.editor .actions,.review .actions{justify-content:flex-end;flex-wrap:wrap}
+.editor .actions button,.review .actions button{padding:0 17px}
+.btn:disabled{cursor:default;opacity:.58;transform:none}
+.line,.entry-name{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line{justify-content:space-between}
+.line+.entries{margin-top:-7px}
+.entry{padding:20px 24px}
+.entry+.entry{border-top:1px solid var(--line)}
+.entry p{margin-top:9px;white-space:pre-wrap}
+.entry small,.entry details{margin-top:10px}
+.entry-name{font-size:13px;font-weight:645;color:#405577}
+.textlink{color:#285cc8;font-size:13px}
+.textlink:hover{text-decoration:underline}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;margin-bottom:22px}
+.fields label{min-width:0}
+.fields select{display:block;margin-top:5px;width:100%;height:38px}
+.sources{margin:0;padding:0}
+.sources summary{padding:15px 23px;color:#375781}
+.sources .entries{border:none;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+.entry details{font-size:13px;padding:0;border:none}
+.entry details summary{color:var(--sub)}
+.entry details p{margin:7px 0 0}
+@media(max-width:760px){
+  .labbar+main{padding-top:23px;gap:16px}
+  .host{min-height:165px}
+  .host-copy{width:63%;padding:20px 0 20px 21px}
+  .host-copy p{font-size:14px;margin-top:12px}
+  .plant{width:37%;bottom:10%;right:0}
+  .editor,.review,.entry{padding:20px}
+}
+@media(max-width:540px){
+  .labbar+main{padding-top:18px;gap:14px}
+  .host-copy{width:100%;padding:18px}
+  .host-copy p{font-size:14px;margin-top:18px}
+  .plant{width:32%;right:-2%;top:-3%;bottom:auto;max-height:86px}
+  .host-name{font-size:12px;gap:8px}
+  .host-name h2{font-size:15.5px}
+  .initials{width:37px;height:37px;font-size:13px}
+  .editor,.review,.entry{padding:17px}
+  .fields{grid-template-columns:1fr;gap:10px}
+  .editor .actions button,.review .actions button{padding:0 12px}
+  .editor p,.review p{font-size:13.5px}
+}
+@media(max-width:370px){.plant{width:29%;top:4%}}

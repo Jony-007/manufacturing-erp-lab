@@ -1,0 +1,13 @@
+{
+  "name": "manufacturing-erp-lab",
+  "private": true,
+  "scripts": {
+    "dev": "node preview.js",
+    "build": "node build.js && node level2/build.js && node level3/build.js",
+    "test": "npm run build && node --test test/lab.test.js test/offline.test.js level2/workflow.test.js level3/planning.test.js && node level2/check.js && node level3/check.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "sql.js": "1.17.0"
+  }
+}

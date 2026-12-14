@@ -1,0 +1,78 @@
+.record-head,.record-head label{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.record-head label{color:var(--sub);font-weight:500}
+.record-head select{font-size:14px;height:39px;min-width:190px;color:var(--ink)}
+.workspace-note textarea{margin:12px 0 0}
+.write-reply{margin:21px 0 16px}
+.write-reply textarea{margin-top:10px}
+.labbar+main .pagehead>.btn{flex:none;padding:0 13px}
+.issue .title{flex-wrap:wrap}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.meta{padding:19px 0 0;border-top:1px solid var(--line);margin-top:21px}
+.meta small{margin-bottom:3px}
+.meta strong{font-size:13px}
+.issue p{max-width:790px;margin-top:18px}
+.compact{padding:0;min-height:0;flex-wrap:wrap}
+#search{margin:0;max-width:min(340px,60%);padding:8px 12px}
+#count{white-space:nowrap}
+td{height:51px;font-size:13px}
+#query{height:175px;min-height:120px}
+#query::placeholder{color:#b8c6dc}
+details p{font-size:13px}
+@media(max-width:760px){
+ .meta{gap:10px;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+ .issue .byline{flex-wrap:wrap}
+ .record-head label{gap:8px}
+ .record-head select{min-width:0}
+ #notes,#reply{height:120px}
+ .sectionhead small{font-size:12px}
+}
+@media(max-width:400px){.record-head label,.record-head select{flex:1}}
+.neutral{color:#4a5c74;background:#f0f3f8}
+.btn:disabled{opacity:.53;cursor:not-allowed;transform:none;background:#627594;color:white;border-color:#627594}
+.reservations th,.reservations td{padding:12px 9px;font-size:12.5px}
+.reservations th{font-size:12px}
+.reservations :is(th,td):first-child{padding-left:20px}
+.reservations :is(th,td):last-child{text-align:right;padding-right:20px}
+.reservations small{font-size:11.5px;margin-top:3px}
+.reservations .badge{font-size:11.5px}
+.reservations .btn{padding:0 10px;font-size:12px}
+.done{display:inline-flex;align-items:center;color:#087952;gap:5px}
+.case-status,.check-list>div,.balance{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.case-status{margin-top:17px;padding:12px 16px;background:var(--bg);border-radius:10px}
+.case-status .btn{height:34px}
+.outcome{margin-top:0;border-color:#bce9d8;background:#f0fbf6;padding:16px 20px}
+.outcome strong{color:#096145;display:block;margin-bottom:3px}
+.balance{margin-top:18px;background:var(--bg);padding:15px 20px;border-radius:8px}
+.balance small{margin-bottom:4px}
+.case-description{margin-top:15px}
+.closed-case{margin:20px 0}
+.closed-case h3{font-size:14px;margin:16px 0 5px}
+.closed-case p,.log-entry p{white-space:pre-wrap;font-size:13.5px}
+.log-entry{padding-top:13px;margin-top:13px;border-top:1px solid var(--line)}
+.check-list>div{border-bottom:1px solid var(--line);padding:12px 0}
+.check-list>div:first-child{padding-top:0}
+#case-error:not(:empty){color:#b62b33;margin-top:13px}
+@media(max-width:980px){
+  .reservations,.reservations tbody{display:block}
+  .reservations thead{display:none}
+  .reservations tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(156px,1.1fr);align-items:center;gap:12px 16px;border-top:1px solid var(--line);padding:16px 20px}
+  .reservations tr td,.reservations tr td:first-child,.reservations tr td:last-child{padding:0;height:auto;border:none;text-align:left;white-space:normal}
+  .reservations td[data-label]:before{display:block;content:attr(data-label);font-size:11px;color:var(--sub);margin-bottom:4px;font-weight:460}
+  .reservations tr td:last-child{grid-row:1/3;grid-column:4;text-align:right}
+  .reservations td:last-child:before{display:none}
+  .reservations tr td.empty{grid-column:1/-1;grid-row:auto}
+}
+@media(max-width:690px){
+  .reservations tr{grid-template-columns:1fr 1fr 1fr;gap:10px 8px;padding:13px 15px}
+  .reservations tr td:last-child{grid-column:1/-1;grid-row:auto}
+  .reservations td:has(.dash){display:none}
+}
+@media(max-width:460px){
+  .reservations tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:16px}
+  .reservations tr td:last-child{grid-column:1/-1;grid-row:auto}
+  .reservations td:has(.dash){display:none}
+  .reservations .btn{width:100%;height:37px}
+  .case-status,.balance{padding:12px}
+  .compact .actions{flex-wrap:wrap}
+  .compact .btn{padding:0 11px}
+}

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.sqlite binary
+outputs/*.html -text linguist-generated=true
